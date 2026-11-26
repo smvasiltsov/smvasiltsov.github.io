@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сравнение двух команд cURL из DevTools прямо в браузере.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>cURL Diff — сравнение запросов</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container brand"><span class="brand-icon" aria-hidden="true">&gt;_</span> cURL Diff</div>
+  </header>
+
+  <main class="container">
+    <div class="intro">
+      <h1>Сравнение cURL</h1>
+      <p>Вставьте две команды из DevTools, чтобы увидеть, что изменилось в запросе.</p>
+    </div>
+
+    <div class="pair editors">
+      <section class="editor" aria-labelledby="left-label">
+        <div class="editor-heading">
+          <label id="left-label" for="left-input"><span class="marker">A</span> Первый запрос</label>
+          <button type="button" class="clear" data-clear="left" aria-label="Очистить первый запрос" hidden>Очистить</button>
+        </div>
+        <textarea id="left-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Вставьте команду cURL…" aria-describedby="left-error"></textarea>
+        <p id="left-error" class="error" role="status" hidden></p>
+      </section>
+
+      <section class="editor" aria-labelledby="right-label">
+        <div class="editor-heading">
+          <label id="right-label" for="right-input"><span class="marker">B</span> Второй запрос</label>
+          <button type="button" class="clear" data-clear="right" aria-label="Очистить второй запрос" hidden>Очистить</button>
+        </div>
+        <textarea id="right-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Вставьте команду cURL…" aria-describedby="right-error"></textarea>
+        <p id="right-error" class="error" role="status" hidden></p>
+      </section>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" id="example">Загрузить пример</button>
+      <p class="privacy">Команды обрабатываются только в вашем браузере.</p>
+    </div>
+
+    <section class="results" aria-labelledby="results-heading">
+      <div class="results-heading">
+        <h2 id="results-heading">Результат сравнения</h2>
+        <ul class="legend" aria-label="Обозначения различий">
+          <li><span class="legend-mark changed">~</span> Изменено</li>
+          <li><span class="legend-mark removed">−</span> Только в A</li>
+          <li><span class="legend-mark added">+</span> Только в B</li>
+        </ul>
+      </div>
+      <p id="summary" class="summary" role="status">Вставьте cURL в одно из полей, чтобы увидеть параметры.</p>
+      <div id="comparison"></div>
+    </section>
+  </main>
+</body>
+</html>

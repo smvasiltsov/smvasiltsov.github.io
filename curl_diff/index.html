@@ -6,8 +6,8 @@
   <meta name="description" content="Сравнение двух команд cURL из DevTools прямо в браузере.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>cURL Diff — сравнение запросов</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script type="module" src="./app.mjs?v=2"></script>
 </head>
 <body>
   <header class="topbar">
@@ -55,8 +55,32 @@
         </ul>
       </div>
       <p id="summary" class="summary" role="status">Вставьте cURL в одно из полей, чтобы увидеть параметры.</p>
+      <p id="field-hint" class="summary" hidden>Нажмите на имя поля, чтобы сравнить значения посимвольно.</p>
       <div id="comparison"></div>
     </section>
   </main>
+
+  <dialog id="field-diff" aria-labelledby="field-diff-heading">
+    <div class="field-diff-heading">
+      <h2 id="field-diff-heading">Посимвольное сравнение</h2>
+      <button type="button" id="close-field-diff" autofocus>Закрыть</button>
+    </div>
+    <p id="field-diff-name"></p>
+    <ul class="legend field-diff-legend" aria-label="Обозначения различий">
+      <li><span class="legend-mark removed">−</span> Удалено из A</li>
+      <li><span class="legend-mark added">+</span> Добавлено в B</li>
+    </ul>
+    <p id="field-diff-note" hidden></p>
+    <div class="pair field-values">
+      <section aria-labelledby="field-left-heading">
+        <h3 id="field-left-heading">Запрос A</h3>
+        <div id="field-left"></div>
+      </section>
+      <section aria-labelledby="field-right-heading">
+        <h3 id="field-right-heading">Запрос B</h3>
+        <div id="field-right"></div>
+      </section>
+    </div>
+  </dialog>
 </body>
 </html>

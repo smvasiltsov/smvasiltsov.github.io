@@ -27,6 +27,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bor
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;color:var(--secondary);font-size:.93rem}summary{width:fit-content;cursor:pointer;font-weight:550}details p{margin:9px 0;max-width:68ch}
 @media(max-width:760px){main{width:min(540px,calc(100% - 32px));padding-top:30px}.grid{grid-template-columns:1fr;gap:14px}header p{margin-bottom:20px}.result{grid-row:1}.result-body{display:grid;grid-template-columns:100px 1fr;gap:0 15px;align-items:center;margin-top:16px}.chart{width:100px;height:100px;margin:0}.chart:before{inset:10px}.center strong{font-size:1.8rem}.legend{border:0}.legend li{padding:4px 0;gap:6px;font-size:.86rem}.total{font-size:clamp(2rem,8vw,3rem)}}
 @media(max-width:390px){.result-body{grid-template-columns:75px 1fr;gap:10px}.chart{width:75px;height:75px}.chart:before{inset:7px}.center strong{font-size:1.45rem}.center{font-size:.72rem}.card{padding:18px}}
+.breakdown{margin:12px 0 0;padding:0;border:0}.breakdown summary{color:var(--green);padding:6px 0}.breakdown p{font-size:.85rem;margin:5px 0 12px}.expense{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}.expense label{font-weight:400;color:var(--ink)}.expense span{white-space:nowrap}.expense input{width:7.4em;max-width:28vw;border:1px solid #c9d4cb;border-radius:8px;padding:7px 9px;text-align:right;color:var(--ink);background:white;font:inherit;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -35,7 +36,17 @@ details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;color:
 <div class="grid">
 <section class="card" aria-labelledby="settings">
 <div class="row"><h2 id="settings">Параметры</h2><button type="button" id="reset" aria-label="Сбросить параметры"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1.6 5M3 3v6h6"/></svg>Сбросить</button></div>
-<div class="monthly"><label for="monthly">Ежемесячные расходы</label><div class="field"><input id="monthly" inputmode="numeric" type="text" value="84 000" aria-label="Ежемесячные расходы в рублях" autocomplete="off"><span>₽ / мес.</span></div></div>
+<div class="monthly"><label for="monthly">Ежемесячные расходы</label><div class="field"><input id="monthly" inputmode="numeric" type="text" value="84 000" aria-label="Ежемесячные расходы в рублях" autocomplete="off"><span>₽ / мес.</span></div>
+<details class="breakdown" open><summary>Расходы по категориям</summary>
+<p>Все суммы указаны за месяц. Если изменить общий бюджет, суммы по категориям изменятся пропорционально.</p>
+<div class="expense"><label for="food">Продукты</label><span><input id="food" class="expense-input" type="text" inputmode="numeric" autocomplete="off" value="37 500" aria-label="Продукты, рублей в месяц"> ₽</span></div>
+<div class="expense"><label for="cafe">Кафе и рестораны</label><span><input id="cafe" class="expense-input" type="text" inputmode="numeric" autocomplete="off" value="8 000" aria-label="Кафе и рестораны, рублей в месяц"> ₽</span></div>
+<div class="expense"><label for="utilities">Коммунальные платежи</label><span><input id="utilities" class="expense-input" type="text" inputmode="numeric" autocomplete="off" value="6 000" aria-label="Коммунальные платежи, рублей в месяц"> ₽</span></div>
+<div class="expense"><label for="health">Медицина</label><span><input id="health" class="expense-input" type="text" inputmode="numeric" autocomplete="off" value="5 000" aria-label="Медицина, рублей в месяц"> ₽</span></div>
+<div class="expense"><label for="clothes">Одежда</label><span><input id="clothes" class="expense-input" type="text" inputmode="numeric" autocomplete="off" value="4 000" aria-label="Одежда, рублей в месяц"> ₽</span></div>
+<div class="expense"><label for="equipment">Ремонт и замена техники</label><span><input id="equipment" class="expense-input" type="text" inputmode="numeric" autocomplete="off" value="4 000" aria-label="Ремонт и замена техники, рублей в месяц"> ₽</span></div>
+<div class="expense"><label for="other">Прочие расходы</label><span><input id="other" class="expense-input" type="text" inputmode="numeric" autocomplete="off" value="19 500" aria-label="Прочие расходы, рублей в месяц"> ₽</span></div>
+</details></div>
 <div class="control"><div class="row"><label for="months">Период без работы</label><output for="months" id="monthsValue">12 мес.</output></div><input id="months" type="range" min="6" max="24" step="1" value="12"><div class="ends" aria-hidden="true"><span>6 мес.</span><span>24 мес.</span></div></div>
 <div class="control"><div class="row"><label for="search">Поиск работы</label><output for="search" id="searchValue">3 мес.</output></div><input id="search" type="range" min="0" max="12" step="1" value="3"><div class="ends" aria-hidden="true"><span>0 мес.</span><span>12 мес.</span></div></div>
 <div class="control"><div class="row"><label for="reserve">Дополнительный резерв</label><output for="reserve" id="reserveValue">20%</output></div><input id="reserve" type="range" min="0" max="40" step="5" value="20"><div class="ends" aria-hidden="true"><span>0%</span><span>40%</span></div></div>
@@ -86,16 +97,46 @@ function render() {
   byId('formula').textContent = money(budget) + ' × (' + months + ' + ' + search + ') × ' + number.format(1 + reserve / 100) + ' = ' + money(total);
 }
 for (const el of sliders) el.addEventListener('input', render);
+const expenses = Array.from(document.querySelectorAll('.expense-input'));
+const readAmount = field => Number(field.value.replace(/\s/g, ''));
+const defaults = expenses.map(readAmount);
+let weights = defaults;
+function cleanAmount(field) {
+  const digits = field.value.replace(/[^0-9]/g, '').slice(0, 10);
+  if (field.value.replace(/\s/g, '') !== digits) field.value = digits;
+}
+for (const field of expenses) {
+  field.addEventListener('input', () => {
+    cleanAmount(field);
+    monthly.value = number.format(expenses.reduce((sum, item) => sum + readAmount(item), 0));
+    render();
+  });
+  field.addEventListener('blur', () => { field.value = number.format(readAmount(field)); });
+}
+monthly.addEventListener('focus', () => {
+  weights = expenses.map(readAmount);
+  if (weights.every(value => value === 0)) weights = defaults;
+});
 monthly.addEventListener('input', () => {
-  const raw = monthly.value;
-  if (!/^[0-9\s]*$/.test(raw) || raw.replace(/\s/g, '').length > 9) {
-    monthly.value = raw.replace(/[^0-9]/g, '').slice(0, 9);
-  }
+  cleanAmount(monthly);
+  const total = budgetValue();
+  const sum = weights.reduce((a, b) => a + b, 0);
+  // Round cumulative allocations so the individual ruble amounts sum to the entered total.
+  let cumulative = 0;
+  let assigned = 0;
+  expenses.forEach((field, index) => {
+    cumulative += weights[index];
+    const target = Math.round(total * (cumulative / sum));
+    field.value = number.format(target - assigned);
+    assigned = target;
+  });
   render();
 });
 monthly.addEventListener('blur', () => { monthly.value = number.format(budgetValue()); });
 byId('reset').addEventListener('click', () => {
   monthly.value = monthly.defaultValue;
+  for (const field of expenses) field.value = field.defaultValue;
+  weights = defaults;
   for (const el of sliders) el.value = el.defaultValue;
   render();
 });

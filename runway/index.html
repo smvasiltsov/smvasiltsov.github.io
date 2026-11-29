@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9faf8">
+<title>Бюджет без работы · Калькулятор подушки</title>
+<style>
+:root{color-scheme:light;--ink:#21332a;--secondary:#53665a;--green:#31674e;--line:#dce3dc;color:var(--ink);background:#f9faf8;font:100%/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{width:min(1060px,calc(100% - 64px));margin:auto;padding:clamp(38px,7vh,78px) 0 48px}
+h1,h2,p{margin:0}h1{font-size:clamp(2.4rem,5.6vw,4.55rem);letter-spacing:-.065em;font-weight:590;line-height:1.08}
+header p{margin:14px 0 30px;color:var(--secondary);font-size:1.08rem}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}
+.card{min-width:0;border:1px solid var(--line);border-radius:24px;background:white;padding:clamp(22px,3vw,36px)}
+h2{font-size:1.34rem;letter-spacing:-.035em;font-weight:650}.row,.legend li,.sumrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+button,input{font:inherit}button{border:1px solid var(--line);background:white;color:var(--secondary);padding:7px 12px;border-radius:99px;font-size:.875rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}button:hover{background:#f1f5ef}button svg{width:15px;height:15px}
+:focus-visible{outline:3px solid #497b67;outline-offset:4px}.monthly{margin:24px 0}.monthly label,.control label{font-weight:550}.field{display:flex;align-items:center;gap:10px;border:1px solid #c9d4cb;border-radius:12px;padding:10px 16px;margin-top:9px}.field:focus-within{box-shadow:0 0 0 2px #65967b}.field input{width:100%;min-width:0;border:0;outline:none;background:transparent;font-size:1.45rem;font-weight:580;color:var(--ink);font-variant-numeric:tabular-nums}.field span{white-space:nowrap;color:var(--secondary);font-size:.94rem}
+.control{border-top:1px solid var(--line);padding:18px 0 14px}.control:last-child{padding-bottom:0}.control output{background:#eff4ef;border-radius:8px;padding:3px 9px;color:#2a5942;font-size:.93rem;font-weight:600;white-space:nowrap}
+input[type=range]{--progress:0%;width:100%;margin:6px 0 0;height:32px;cursor:pointer;appearance:none;background:transparent;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(to right,var(--green) var(--progress),#dfe5dc var(--progress))}
+input[type=range]::-moz-range-track{height:5px;border-radius:4px;background:#dfe5dc}input[type=range]::-moz-range-progress{height:5px;border-radius:4px;background:var(--green)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:21px;height:21px;margin-top:-8px;border-radius:50%;border:3px solid var(--green);background:white;box-shadow:0 1px 3px #18352525}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;border:3px solid var(--green);background:white}
+.ends{font-size:.81rem;color:var(--secondary);display:flex;justify-content:space-between}
+.result{background:#eef4ed;border-color:#d5e1d4}.result h2{font-weight:550;font-size:1.04rem;letter-spacing:0}.total{display:block;font-size:clamp(2rem,4.25vw,3.55rem);font-weight:610;letter-spacing:-.066em;line-height:1.13;margin:8px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.chart{display:grid;place-items:center;margin:26px auto;width:158px;height:158px;border-radius:50%;position:relative}.chart:before{content:"";position:absolute;inset:15px;border-radius:50%;background:#eef4ed}.center{z-index:1;text-align:center;display:grid;color:var(--secondary);font-size:.82rem}.center strong{font-size:2.4rem;line-height:1.08;letter-spacing:-.055em;color:var(--ink);font-weight:580}
+.legend{list-style:none;margin:0;padding:0;border-top:1px solid #cfdbcf}.legend li,.sumrow{padding-top:11px;font-size:.94rem}.legend .name{display:flex;align-items:center;gap:9px}.swatch{width:9px;height:9px;border-radius:3px;flex:none}.legend b,.sumrow b{font-weight:580;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}.sumrow{margin-top:16px;border-top:1px solid #cfdbcf;color:var(--secondary)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;color:var(--secondary);font-size:.93rem}summary{width:fit-content;cursor:pointer;font-weight:550}details p{margin:9px 0;max-width:68ch}
+@media(max-width:760px){main{width:min(540px,calc(100% - 32px));padding-top:30px}.grid{grid-template-columns:1fr;gap:14px}header p{margin-bottom:20px}.result{grid-row:1}.result-body{display:grid;grid-template-columns:100px 1fr;gap:0 15px;align-items:center;margin-top:16px}.chart{width:100px;height:100px;margin:0}.chart:before{inset:10px}.center strong{font-size:1.8rem}.legend{border:0}.legend li{padding:4px 0;gap:6px;font-size:.86rem}.total{font-size:clamp(2rem,8vw,3rem)}}
+@media(max-width:390px){.result-body{grid-template-columns:75px 1fr;gap:10px}.chart{width:75px;height:75px}.chart:before{inset:7px}.center strong{font-size:1.45rem}.center{font-size:.72rem}.card{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Бюджет без работы</h1><p>Сколько отложить на перерыв в работе и поиск нового места?</p></header>
+<div class="grid">
+<section class="card" aria-labelledby="settings">
+<div class="row"><h2 id="settings">Параметры</h2><button type="button" id="reset" aria-label="Сбросить параметры"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1.6 5M3 3v6h6"/></svg>Сбросить</button></div>
+<div class="monthly"><label for="monthly">Ежемесячные расходы</label><div class="field"><input id="monthly" inputmode="numeric" type="text" value="84 000" aria-label="Ежемесячные расходы в рублях" autocomplete="off"><span>₽ / мес.</span></div></div>
+<div class="control"><div class="row"><label for="months">Период без работы</label><output for="months" id="monthsValue">12 мес.</output></div><input id="months" type="range" min="6" max="24" step="1" value="12"><div class="ends" aria-hidden="true"><span>6 мес.</span><span>24 мес.</span></div></div>
+<div class="control"><div class="row"><label for="search">Поиск работы</label><output for="search" id="searchValue">3 мес.</output></div><input id="search" type="range" min="0" max="12" step="1" value="3"><div class="ends" aria-hidden="true"><span>0 мес.</span><span>12 мес.</span></div></div>
+<div class="control"><div class="row"><label for="reserve">Дополнительный резерв</label><output for="reserve" id="reserveValue">20%</output></div><input id="reserve" type="range" min="0" max="40" step="5" value="20"><div class="ends" aria-hidden="true"><span>0%</span><span>40%</span></div></div>
+</section>
+<section class="card result" aria-labelledby="result-heading">
+<h2 id="result-heading">Необходимая подушка</h2><strong class="total" id="total" aria-live="polite" aria-atomic="true">1 512 000 ₽</strong>
+<div class="result-body"><div class="chart" id="chart"><div class="center"><strong id="period">15</strong><span id="unit">месяцев</span></div></div>
+<ul class="legend"><li><span class="name"><i class="swatch" style="background:#376850"></i>Перерыв</span><b id="breakCost">1 008 000 ₽</b></li><li><span class="name"><i class="swatch" style="background:#87a48b"></i>Поиск работы</span><b id="searchCost">252 000 ₽</b></li><li><span class="name"><i class="swatch" style="background:#d6b46f"></i>Резерв</span><b id="reserveCost">252 000 ₽</b></li></ul></div>
+<div class="sumrow"><span>Расходы за весь период без резерва</span><b id="subtotal">1 260 000 ₽</b></div>
+</section>
+</div>
+<details><summary>Как считается подушка</summary><p>Сложите месяцы перерыва и поиска работы, умножьте на ежемесячные расходы и прибавьте резерв. Процент резерва применяется к расходам за оба периода.</p><p id="formula"></p></details>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+const money = value => number.format(value) + ' ₽';
+const monthly = byId('monthly');
+const sliders = ['months', 'search', 'reserve'].map(byId);
+const budgetValue = () => Number(monthly.value.replace(/\s/g, ''));
+function render() {
+  const [months, search, reserve] = sliders.map(el => Number(el.value));
+  const budget = budgetValue();
+  const period = months + search;
+  const base = budget * period;
+  const extra = base * reserve / 100;
+  const total = base + extra;
+  for (const el of sliders) {
+    const label = el.value + (el.id === 'reserve' ? '%' : ' мес.');
+    byId(el.id + 'Value').textContent = label;
+    el.setAttribute('aria-valuetext', label);
+    el.style.setProperty('--progress', (el.value - el.min) / (el.max - el.min) * 100 + '%');
+  }
+  for (const [key, value] of Object.entries({breakCost: budget * months, searchCost: budget * search, reserveCost: extra, subtotal: base, total})) {
+    byId(key).textContent = money(value);
+  }
+  byId('period').textContent = period;
+  const plural = new Intl.PluralRules('ru').select(period);
+  byId('unit').textContent = ({one: 'месяц', few: 'месяца', many: 'месяцев'})[plural];
+  if (total) {
+    const breakEnd = budget * months / total * 100;
+    const searchEnd = base / total * 100;
+    byId('chart').style.background = 'conic-gradient(#376850 0 ' + breakEnd + '%, #87a48b 0 ' + searchEnd + '%, #d6b46f 0)';
+  } else {
+    byId('chart').style.background = '#dce4dc';
+  }
+  byId('formula').textContent = money(budget) + ' × (' + months + ' + ' + search + ') × ' + number.format(1 + reserve / 100) + ' = ' + money(total);
+}
+for (const el of sliders) el.addEventListener('input', render);
+monthly.addEventListener('input', () => {
+  const raw = monthly.value;
+  if (!/^[0-9\s]*$/.test(raw) || raw.replace(/\s/g, '').length > 9) {
+    monthly.value = raw.replace(/[^0-9]/g, '').slice(0, 9);
+  }
+  render();
+});
+monthly.addEventListener('blur', () => { monthly.value = number.format(budgetValue()); });
+byId('reset').addEventListener('click', () => {
+  monthly.value = monthly.defaultValue;
+  for (const el of sliders) el.value = el.defaultValue;
+  render();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,21 +1,55 @@
-<!DOCTYPE html>
+---
+layout: null
+---
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Markdown Viewer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafbf9">
+<title>Проекты · Сергей Васильцов</title>
+<script>
+  // Existing bot links can contain a text ID, inline Markdown, or Telegram launch data.
+  const query = new URLSearchParams(location.search);
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  if (query.has('id') || fragment.has('data') ||
+      [...fragment.keys(), ...query.keys()].some(key => key.startsWith('tgWebApp'))) {
+    location.replace('./markdown/' + location.search + location.hash);
+  }
+</script>
+<style>
+:root{font:100%/1.5 Inter,system-ui,sans-serif;color:#202e28;background:#fafbf9}*{box-sizing:border-box}
+main{max-width:62rem;margin:auto;padding:clamp(2rem,8vw,6rem) clamp(1rem,4vw,3rem)}
+header{margin-bottom:2rem}header p{margin:0 0 .5rem;color:#50665a}h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.08;font-weight:580;letter-spacing:-.06em;margin:0}
+ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;list-style:none;margin:0;padding:0}
+li a{display:flex;flex-direction:column;align-items:flex-start;height:100%;gap:.45rem;text-decoration:none;color:inherit;background:white;border:1px solid #d7e1d9;border-radius:18px;padding:1.4rem 1.5rem}
+li a:hover,li a:focus-visible{background:#eff5ef;border-color:#779681}li a:focus-visible{outline:2px solid #37694f;outline-offset:3px}
+h2{margin:0;font-size:1.2rem;font-weight:620;letter-spacing:-.025em}li p{margin:0;color:#536458}small{margin-top:auto;padding-top:.75rem;font: .83rem/1.5 ui-monospace,monospace;color:#4b7059;overflow-wrap:anywhere}
+</style>
 </head>
-<body>
-    <div class="markdown-body">
-        <div id="content"></div>
-    </div>
-
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    <script src="script.js"></script>
-</body>
+<body><main><header><p>Сергей Васильцов</p><h1>Проекты</h1></header>
+<ul>
+{% assign static_paths = site.static_files | map: "path" %}
+{% assign page_paths = site.pages | map: "path" %}
+{% assign paths = static_paths | concat: page_paths | sort %}
+{% for path in paths %}
+  {% assign normalized = path | prepend: "/" | replace: "//", "/" | remove_first: "/" %}
+  {% assign parts = normalized | split: "/" %}
+  {% if parts.size == 2 and parts[1] == "index.html" %}
+    {% assign slug = parts[0] %}
+    {% assign description = "" %}
+    {% case slug %}
+      {% when "beijing" %}{% assign title = "Карта Пекина" %}{% assign description = "Места, прогулки и варианты жилья для поездки в Пекин." %}
+      {% when "shenzhen" %}{% assign title = "Карта Шэньчжэня" %}{% assign description = "Районы, отели и маршруты прогулок по городу." %}
+      {% when "curl_diff" %}{% assign title = "Сравнение cURL" %}{% assign description = "Сравнить две команды из DevTools и увидеть отличия в запросах." %}
+      {% when "markdown" %}{% assign title = "Просмотр Markdown" %}{% assign description = "Открыть текст из Telegram с форматированием и подсветкой кода." %}
+      {% when "runway" %}{% assign title = "Бюджет без работы" %}{% assign description = "Рассчитать финансовую подушку на перерыв в работе и время поиска." %}
+      {% else %}{% assign title = slug | replace: "-", " " | replace: "_", " " | capitalize %}
+    {% endcase %}
+    <li><a href="./{{ slug | url_encode | replace: '+', '%20' }}/"><h2>{{ title | escape }}</h2>{% if description != "" %}<p>{{ description | escape }}</p>{% endif %}<small>/{{ slug | escape }}/</small></a></li>
+  {% endif %}
+{% endfor %}
+<!-- This project is published from its own repository. -->
+<li><a href="/smvasiltsov.github.io_old/"><h2>Рабочий таймер</h2><p>Задать цель и выделить на неё время.</p><small>/smvasiltsov.github.io_old/</small></a></li>
+</ul></main></body>
 </html>
